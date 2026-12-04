@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo — Dashboard financeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface text-ink antialiased">
+
+  <div class="lg:flex lg:min-h-screen">
+
+    <!-- ===== Menu lateral (desktop) / menu horizontal (mobile) ===== -->
+    <aside class="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
+      <div class="flex items-center gap-3 px-4 py-4 lg:px-5 lg:py-6">
+        <span class="h-7 w-7 rounded-lg bg-fluxo-600" aria-hidden="true"></span>
+        <span class="text-lg font-bold">Fluxo</span>
+      </div>
+
+      <nav class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:pb-0" aria-label="Menu principal">
+        <a href="#" class="nav-link nav-link-active" aria-current="page">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12 12 3l9 9M5 10v10h5v-6h4v6h5V10"/></svg>Dashboard
+        </a>
+        <a href="#" class="nav-link">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo lançamento
+        </a>
+        <a href="#" class="nav-link">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9z"/></svg>Orçamentos
+        </a>
+        <a href="#" class="nav-link">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Extrato
+        </a>
+        <a href="#" class="nav-link">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Relatórios
+        </a>
+        <a href="#" class="nav-link">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>Configurações
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== Conteúdo principal ===== -->
+    <div class="min-w-0 flex-1">
+
+      <header class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-8">
+        <h1 class="text-base font-bold sm:text-lg">Dashboard financeiro</h1>
+        <div class="flex items-center gap-3">
+          <button type="button" class="relative flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600" aria-label="Notificações">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>
+            <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500"></span>
+          </button>
+          <div class="flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-fluxo-600 text-xs font-bold text-white">G</span>
+            <span class="hidden text-sm font-semibold sm:inline">Gabriel</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="space-y-4 p-4 sm:space-y-6 sm:p-8">
+
+        <!-- Resumo -->
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6" aria-label="Resumo do mês">
+          <div class="rounded-xl bg-fluxo-600 p-5 text-white shadow-sm">
+            <p class="text-xs font-medium text-blue-100">Saldo disponível</p>
+            <p class="mt-1 text-2xl font-bold">R$ 12.480,50</p>
+          </div>
+          <div class="card">
+            <p class="label">Entradas do mês</p>
+            <p class="mt-1 text-lg font-semibold text-green-600">+ R$ 8.200,00</p>
+          </div>
+          <div class="card">
+            <p class="label">Saídas do mês</p>
+            <p class="mt-1 text-lg font-semibold text-red-600">- R$ 3.719,50</p>
+          </div>
+        </section>
+
+        <!-- Gráfico + alertas -->
+        <section class="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-6">
+
+          <div class="card lg:col-span-3">
+            <h2 class="card-title">Distribuição de gastos por categoria</h2>
+            <div class="mt-4 flex flex-col items-center gap-6 sm:flex-row">
+
+              <div class="relative h-40 w-40 shrink-0">
+                <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90" role="img" aria-label="Gráfico de rosca com a distribuição de gastos">
+                  <g fill="none" stroke-width="16">
+                    <circle cx="50" cy="50" r="38" pathLength="100" stroke="#1D4ED8" stroke-dasharray="39 61" stroke-dashoffset="0"/>
+                    <circle cx="50" cy="50" r="38" pathLength="100" stroke="#2563EB" stroke-dasharray="22 78" stroke-dashoffset="-39"/>
+                    <circle cx="50" cy="50" r="38" pathLength="100" stroke="#60A5FA" stroke-dasharray="12.4 87.6" stroke-dashoffset="-61"/>
+                    <circle cx="50" cy="50" r="38" pathLength="100" stroke="#BFDBFE" stroke-dasharray="10.5 89.5" stroke-dashoffset="-73.4"/>
+                    <circle cx="50" cy="50" r="38" pathLength="100" stroke="#64748B" stroke-dasharray="8.6 91.4" stroke-dashoffset="-83.9"/>
+                    <circle cx="50" cy="50" r="38" pathLength="100" stroke="#E2E8F0" stroke-dasharray="7.5 92.5" stroke-dashoffset="-92.5"/>
+                  </g>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="text-[10px] text-ink-soft">Total gasto</span>
+                  <span class="text-sm font-bold">R$ 3.719,50</span>
+                </div>
+              </div>
+
+              <ul class="w-full flex-1 space-y-2 text-sm">
+                <li class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><i class="h-2 w-2 rounded-full bg-fluxo-700"></i>Moradia</span><span><strong class="font-semibold">R$ 1.450,00</strong> <span class="text-xs text-ink-soft">39,0%</span></span></li>
+                <li class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><i class="h-2 w-2 rounded-full bg-fluxo-600"></i>Alimentação</span><span><strong class="font-semibold">R$ 820,00</strong> <span class="text-xs text-ink-soft">22,0%</span></span></li>
+                <li class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><i class="h-2 w-2 rounded-full bg-blue-400"></i>Transporte</span><span><strong class="font-semibold">R$ 460,00</strong> <span class="text-xs text-ink-soft">12,4%</span></span></li>
+                <li class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><i class="h-2 w-2 rounded-full bg-blue-200"></i>Lazer</span><span><strong class="font-semibold">R$ 390,00</strong> <span class="text-xs text-ink-soft">10,5%</span></span></li>
+                <li class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><i class="h-2 w-2 rounded-full bg-slate-500"></i>Saúde</span><span><strong class="font-semibold">R$ 320,00</strong> <span class="text-xs text-ink-soft">8,6%</span></span></li>
+                <li class="flex items-center justify-between gap-2"><span class="flex items-center gap-2"><i class="h-2 w-2 rounded-full bg-slate-200"></i>Outros</span><span><strong class="font-semibold">R$ 279,50</strong> <span class="text-xs text-ink-soft">7,5%</span></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card lg:col-span-2">
+            <h2 class="card-title">Alertas de limite de categoria</h2>
+            <div class="mt-4 space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-semibold"><span>Lazer</span><span class="text-red-600">111%</span></div>
+                <div class="progress mt-1"><div class="h-full w-full bg-red-600"></div></div>
+                <p class="mt-1 text-xs text-ink-soft">R$ 390,00 de R$ 350,00</p>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-semibold"><span>Moradia</span><span class="text-amber-500">91%</span></div>
+                <div class="progress mt-1"><div class="h-full w-[91%] bg-amber-500"></div></div>
+                <p class="mt-1 text-xs text-ink-soft">R$ 1.450,00 de R$ 1.600,00</p>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-semibold"><span>Alimentação</span><span class="text-orange-500">82%</span></div>
+                <div class="progress mt-1"><div class="h-full w-[82%] bg-amber-500"></div></div>
+                <p class="mt-1 text-xs text-ink-soft">R$ 820,00 de R$ 1.000,00</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Últimas transações -->
+        <section class="card">
+          <h2 class="card-title">Últimas 5 transações registradas</h2>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-xs uppercase tracking-wide text-ink-soft">
+                  <th class="px-3 py-2 font-medium">Data</th>
+                  <th class="px-3 py-2 font-medium">Descrição</th>
+                  <th class="hidden px-3 py-2 font-medium sm:table-cell">Categoria</th>
+                  <th class="px-3 py-2 text-right font-medium">Valor</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 text-ink-soft">12 out</td>
+                  <td class="px-3 py-3 font-semibold">Supermercado Pão de Açúcar<span class="badge badge-blue ml-2 sm:hidden">Alimentação</span></td>
+                  <td class="hidden px-3 py-3 sm:table-cell"><span class="badge badge-blue">Alimentação</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 text-right font-semibold text-red-600">- R$ 186,40</td>
+                </tr>
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 text-ink-soft">11 out</td>
+                  <td class="px-3 py-3 font-semibold">Conta de luz<span class="badge badge-blue ml-2 sm:hidden">Moradia</span></td>
+                  <td class="hidden px-3 py-3 sm:table-cell"><span class="badge badge-blue">Moradia</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 text-right font-semibold text-red-600">- R$ 142,30</td>
+                </tr>
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 text-ink-soft">09 out</td>
+                  <td class="px-3 py-3 font-semibold">Farmácia Droga Raia<span class="badge badge-blue ml-2 sm:hidden">Saúde</span></td>
+                  <td class="hidden px-3 py-3 sm:table-cell"><span class="badge badge-blue">Saúde</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 text-right font-semibold text-red-600">- R$ 78,90</td>
+                </tr>
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 text-ink-soft">05 out</td>
+                  <td class="px-3 py-3 font-semibold">Salário outubro<span class="badge badge-green ml-2 sm:hidden">Receita</span></td>
+                  <td class="hidden px-3 py-3 sm:table-cell"><span class="badge badge-green">Receita</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 text-right font-semibold text-green-600">+ R$ 8.200,00</td>
+                </tr>
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 text-ink-soft">05 out</td>
+                  <td class="px-3 py-3 font-semibold">Aluguel<span class="badge badge-blue ml-2 sm:hidden">Moradia</span></td>
+                  <td class="hidden px-3 py-3 sm:table-cell"><span class="badge badge-blue">Moradia</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 text-right font-semibold text-red-600">- R$ 1.450,00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
